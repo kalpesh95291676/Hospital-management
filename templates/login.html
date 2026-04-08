@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn">login</button>
+
+</nav>
+<div class="login-container">
+        <h2>Login</h2>
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% if messages %}
+            <ul class="messages" style="list-style-type:none; padding:0; margin-bottom:10px;">
+                {% for message in messages %}
+                <li style="color:red; text-align:center;">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <input type="text" name="username" placeholder="Username or Email" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            <p class="signup-link">
+                Create New account?
+                <a href="{% url 'new_account' %}">Create New Account</a>
+            </p>
+        </form>
+
+</body>
+</html>

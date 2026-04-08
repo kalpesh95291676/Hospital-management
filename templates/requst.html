@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pending Requests</title>
+    <link rel="stylesheet" href="{% static 'css/requst.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h2>Pending Appointment Requests</h2>
+    </div>
+
+    <table>
+        <tr>
+            <th>Sr No</th>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Rahul Patil</td>
+            <td>25 Feb 2026</td>
+            <td>10:30 AM</td>
+            <td>
+                <button class="confirm">Confirm</button>
+                <button class="delete">Delete</button>
+            </td>
+        </tr>
+
+    </table>
+    <a href="{% url 'drdashbord' %}" class="back-btn">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

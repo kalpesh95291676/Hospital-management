@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/my_appointment.css' %}">
+    <title>Document</title>
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo-section">
+
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav> 
+
+<div class="container">
+
+    <h1> My Appointments</h1>
+
+    <table>
+        <tr>
+            <th>Sr No</th>
+            <th>Date</th>
+            <th>Doctor Name</th>
+            <th>Hospital Name</th>
+            <th>Status</th>
+            <th>Cancel</th>
+        </tr>
+
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ appt.date|date:"d M Y" }} at {{ appt.time|time:"H:i" }}</td>
+            <td>Dr. {{ appt.doctor.username }}</td>
+            <td>Shivaneri Hospital</td>
+            <td>
+                {% if appt.status == 'Confirmed' %}
+                <span class="confirmed">{{ appt.status }}</span>
+                {% elif appt.status == 'Pending' %}
+                <span class="pending">{{ appt.status }}</span>
+                {% else %}
+                <span class="cancelled">{{ appt.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if appt.status == 'Pending' or appt.status == 'Confirmed' %}
+                <form method="POST" action="{% url 'update_appointment_status' appt.id 'Cancelled' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="cancel-btn">Cancel</button>
+                </form>
+                {% else %}
+                <button class="cancel-btn disabled" disabled>{{ appt.status }}</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center; padding:20px;">No appointments found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <a href="{% url 'pdashboard' %}" class="back-btn"> Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

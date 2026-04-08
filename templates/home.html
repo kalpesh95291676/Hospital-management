@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search" >
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav>
+<section class="hero">
+        <div class="hero-text">
+            <h1>Smart Healthcare<br>For Your Family</h1>
+            <p>Online doctor consultation, easy appointment booking & trusted offline visits</p>
+            <a href="{% url 'pdashboard' %}" class="main-btn">Book Appointment</a>
+        </div>
+        <div class="hero-img">
+            <img src="{% static 'images/logo.png' %}" alt="Doctor">
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>👨‍⚕️ Expert Doctors</h3>
+            <p>Verified & experienced doctors</p>
+        </div>
+        <div class="feature-card">
+            <h3>💻 Online Consultation</h3>
+            <p>Consult doctors from home</p>
+        </div>
+        <div class="feature-card">
+            <h3>📅 Easy Appointments</h3>
+            <p>Quick & simple booking</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Need a Doctor Consultation?</h2>
+        <p>Create your account and start your health journey today</p>
+        <a href="{% url 'new_account' %}" class="cta-btn">Create Account</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SmartCare Hospital | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

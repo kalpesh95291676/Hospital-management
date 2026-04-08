@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/drdashbord.css' %}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">Doctor Panel</h2>
+    <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Appointments</a></li>
+        <li><a href="#">Patients</a></li>
+        <li><a href="#">Prescription</a></li>
+        <li><a href="#">Schedule</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+</div>
+
+<div class="main-content">
+    <div class="topbar">
+        <h2>Welcome Dr. {{ request.user.username }}</h2>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Today Appointments</h3>
+            <p>{{ today_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p>{{ total_patients }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Requests</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <p>{{ completed_count }}</p>
+        </div>
+    </div>
+
+    <h3 style="margin:20px 30px;">Your Appointments</h3>
+    <div style="margin: 0 30px; background:#fff; padding:20px; border-radius:10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background:#5D53DE; color:#fff;">
+                    <th style="padding:10px; text-align:left;">Date</th>
+                    <th style="padding:10px; text-align:left;">Time</th>
+                    <th style="padding:10px; text-align:left;">Patient Name</th>
+                    <th style="padding:10px; text-align:left;">Status</th>
+                    <th style="padding:10px; text-align:center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding:10px;">{{ appt.date|date:"d M Y" }}</td>
+                    <td style="padding:10px;">{{ appt.time|time:"H:i" }}</td>
+                    <td style="padding:10px;">{{ appt.patient.username }}</td>
+                    <td style="padding:10px;">
+                        {% if appt.status == 'Confirmed' %}
+                        <span style="padding:5px 10px; border-radius:20px; font-weight:bold; background-color:#d4edda; color:#155724;">{{ appt.status }}</span>
+                        {% elif appt.status == 'Pending' %}
+                        <span style="padding:5px 10px; border-radius:20px; font-weight:bold; background-color:#fff3cd; color:#856404;">{{ appt.status }}</span>
+                        {% elif appt.status == 'Completed' %}
+                        <span style="padding:5px 10px; border-radius:20px; font-weight:bold; background-color:#cce5ff; color:#004085;">{{ appt.status }}</span>
+                        {% else %}
+                        <span style="padding:5px 10px; border-radius:20px; font-weight:bold; background-color:#f8d7da; color:#721c24;">{{ appt.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding:10px; text-align:center;">
+                        {% if appt.status == 'Pending' %}
+                        <form method="POST" action="{% url 'update_appointment_status' appt.id 'Confirmed' %}" style="display:inline;">
+                            {% csrf_token %}<button type="submit" style="background:#28a745; color:#fff; border:none; padding:5px 10px; border-radius:3px; cursor:pointer;">Accept</button>
+                        </form>
+                        <form method="POST" action="{% url 'update_appointment_status' appt.id 'Cancelled' %}" style="display:inline;">
+                            {% csrf_token %}<button type="submit" style="background:#dc3545; color:#fff; border:none; padding:5px 10px; border-radius:3px; cursor:pointer;">Reject</button>
+                        </form>
+                        {% elif appt.status == 'Confirmed' %}
+                        <form method="POST" action="{% url 'update_appointment_status' appt.id 'Completed' %}" style="display:inline;">
+                            {% csrf_token %}<button type="submit" style="background:#007bff; color:#fff; border:none; padding:5px 10px; border-radius:3px; cursor:pointer;">Mark Complete</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="padding:20px; text-align:center;">No appointments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

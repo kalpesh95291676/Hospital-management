@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consult Doctor</title>
+    <link rel="stylesheet" href="{% static 'css/consult.css' %}">
+</head>
+<body>  
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav class="container">
+
+    <h2>Doctor Consultation Form</h2>
+    <div class="form-container">
+
+    <form method="POST">
+        
+        <label>Patient Name</label>
+        <input type="text" name="name" placeholder="Enter patient name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter phone number" required>
+
+        <label>Select Doctor</label>
+        <select name="doctor" required>
+            <option value="">-- Select Doctor --</option>
+            <option>General Physician</option>
+            <option>Cardiologist</option>
+            <option>Dentist</option>
+            <option>Dermatologist</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" name="date" required>
+
+        <label>Message</label>
+        <textarea name="message" rows="4" placeholder="Describe your problem"></textarea>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

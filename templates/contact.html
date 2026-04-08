@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav> 
+<section class="contact">
+        <h1>Contact Us</h1>
+        <p>We are here to help you. Get in touch with us.</p>
+
+        <div class="contact-box">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3>Hospital Address</h3>
+                <p>SmartCare Hospital,<br>
+                   Pune, Maharashtra</p>
+
+                <h3>Phone</h3>
+                <p>+91 99999 99999</p>
+
+                <h3>Email</h3>
+                <p>support@smartcare.com</p>
+
+                <h3>Visiting Time</h3>
+                <p>Mon - Sat : 9 AM to 7 PM</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>Send Message</h3>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Mobile Number">
+                    <textarea placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

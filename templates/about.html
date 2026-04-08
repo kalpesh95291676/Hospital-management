@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav>
+<section class="about">
+    <h1>About Our Online Hospital</h1>
+
+    <p class="intro">
+        Our Online Hospital is a digital healthcare platform where 
+        doctors and patients can connect easily and securely.
+        We aim to provide fast, reliable, and affordable medical services
+        anytime and anywhere.
+    </p>
+
+    <div class="features">
+
+        <div class="box">
+            <h3><a href="{% url 'drdashbord' %}">For Doctors</a></h3>
+            <p><a href="{% url 'drdashbord' %}">
+                Doctors can create their profile, manage appointments,
+                give online consultations, and connect with patients
+                through our secure platform.</a>
+            </p>
+        </div>
+
+        <div class="box">
+            <h3><a href="{% url 'pdashboard' %}">For Patients</a></h3>
+            <p><a href="{% url 'pdashboard' %}">
+                Patients can register, login, search doctors,
+                book appointments, take online consultation,
+                and also schedule offline hospital visits.</a>
+            </p>
+        </div>
+
+        <div class="box">
+            <h3> Appointments</h3>
+            <p>
+                Book doctor appointments online without waiting.
+                Choose date, time, and consultation type (online or offline).
+            </p>
+        </div>
+
+        <div class="box">
+            <h3><a href="{% url 'consult' %}">Online Consultation</a></h3>
+            <p><a href="{% url 'consult' %}">
+                Get medical advice from doctors through online consultation
+                and save time and travel costs.</a>
+            </p>
+        </div>
+
+        <div class="box">
+            <h3> Offline Visit</h3>
+            <p>
+                Patients can also visit hospitals or clinics directly
+                by booking offline appointments using our contact system.
+            </p>
+        </div>
+
+    </div>
+
+    <p class="mission">
+        Our mission is to make healthcare simple, accessible,
+        and digital for everyone.
+    </p>
+</section>
+</body>
+</html>
+

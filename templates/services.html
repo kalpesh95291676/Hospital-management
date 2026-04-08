@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav>
+<section class="services">
+    <h1>Our Healthcare Services</h1>
+
+    <p class="subtitle">
+        We provide complete digital healthcare solutions for doctors
+        and patients with online and offline medical services.
+    </p>
+
+    <div class="service-box">
+
+        <div class="card">
+            <h3> Doctor Login & Dashboard</h3>
+            <p>
+                Doctors can securely login, manage their profile,
+                view appointments, and provide online consultations
+                to patients.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3> Patient Login & Profile</h3>
+            <p>
+                Patients can register, login, manage their medical details,
+                and easily connect with doctors.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3><a>Online Appointment Booking</a></h3>
+            <p>
+                Book doctor appointments online by selecting
+                date, time, and doctor without standing in queues.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3> Online Medical Consultation</h3>
+            <p>
+                Get expert medical advice through online consultation
+                from certified doctors anytime, anywhere.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3> Offline Hospital Visit</h3>
+            <p>
+                Schedule offline visits to hospitals or clinics
+                using our contact and appointment system.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3> Contact & Support</h3>
+            <p>
+                Patients can contact hospitals for emergency,
+                queries, and offline consultation support.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

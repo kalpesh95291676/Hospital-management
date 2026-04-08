@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #2fdbfaf8;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(19, 16, 16);
+    font-size: 20px;
+    transition: color 0.3s;
+    
+}
+
+.nav-links a:hover {
+    color: #ffdd57;
+}
+
+.search {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 15px;
+    height: 25px;
+}
+
+.searchbtn {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 1px;
+    height: 25px;
+    background-color: white;
+    text-align: center;
+
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: #1665ef;
+    color: #f7f8fb;
+    border: 2px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+.services {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 30px;
+}
+
+.services h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #0b5ed7;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* Service Cards */
+.service-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #0b5ed7;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}

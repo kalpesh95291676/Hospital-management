@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-image: url(".static/images/bg.avif");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #2fdbfaf8;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(19, 16, 16);
+    font-size: 20px;
+    transition: color 0.3s;
+    
+}
+
+.nav-links a:hover {
+    color: #ffdd57;
+}
+
+.search {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 15px;
+    height: 25px;
+}
+
+.searchbtn {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 1px;
+    height: 25px;
+    background-color: white;
+    text-align: center;
+
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: #1665ef;
+    color: #f7f8fb;
+    border: 2px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px;
+    background: #f4f9ff;
+    opacity: 0.9;
+}
+
+.hero-text {
+    max-width: 50%;
+
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    color: #222;
+}
+
+.hero-text p {
+    margin: 20px 0;
+    color: #555;
+}
+
+.main-btn {
+    background: #0a7cff;
+    color: #fff;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero-img img {
+    width: 420px;
+}
+
+/* Features */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 60px;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 25px;
+    width: 250px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* CTA */
+.cta {
+    background: #0a7cff;
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #fff;
+    color: #0a7cff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+}
+

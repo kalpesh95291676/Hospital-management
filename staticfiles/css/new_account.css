@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: rgb(96, 160, 185);
+
+
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #2fdbfaf8;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin-left: 350px;
+}
+
+.nav-links li {
+    margin-left: 75px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(19, 16, 16);
+    font-size: 20px;
+    transition: color 0.3s;
+    
+}
+
+.nav-links a:hover {
+    color: #ffdd57;
+}
+
+.search {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 15px;
+    height: 25px;
+}
+
+.searchbtn {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 1px;
+    height: 25px;
+    background-color: white;
+    text-align: center;
+
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: #1665ef;
+    color: #f7f8fb;
+    border: 2px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+.signup-container {
+    background-color: white;
+    padding: 30px;
+    width: 350px;
+   margin-left: 600px;
+   margin-top: 100px;
+}
+
+.signup-container h2 {
+    margin-bottom: 20px;
+}
+
+.signup-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.signup-container button {
+    width: 100%;
+    padding: 10px;
+    background: #0f0f10;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.signup-container button:hover {
+    background: #f7f7fb;
+}
+
+.login-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: rgb(12, 12, 12);
+}
+
+.login-link a {
+    color: #080808;
+    
+}

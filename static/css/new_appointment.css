@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #8f79f5f8;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #2fdbfaf8;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin-left: 350px;
+}
+
+.nav-links li {
+    margin-left: 75px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(19, 16, 16);
+    font-size: 20px;
+    transition: color 0.3s;
+    
+}
+
+.nav-links a:hover {
+    color: #ffdd57;
+}
+
+.search {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 15px;
+    height: 25px;
+}
+
+.searchbtn {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 1px;
+    height: 25px;
+    background-color: white;
+    text-align: center;
+
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: #1665ef;
+    color: #f7f8fb;
+    border: 2px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 500px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin-left: 500px;
+    margin-top: 50px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.submit-btn:hover {
+    background: #5a67d8;
+}
+
+/* Back Button */
+.back-btn {
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 12px;
+    background: #444;
+    color: white;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background: #222;
+}
+

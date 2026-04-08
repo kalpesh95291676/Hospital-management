@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #8f79f5f8;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #2fdbfaf8;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.site-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin-left: 350px;
+}
+
+.nav-links li {
+    margin-left: 75px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgb(19, 16, 16);
+    font-size: 20px;
+    transition: color 0.3s;
+    
+}
+
+.nav-links a:hover {
+    color: #ffdd57;
+}
+
+.search {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 15px;
+    height: 25px;
+}
+
+.searchbtn {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-left: 1px;
+    height: 25px;
+    background-color: white;
+    text-align: center;
+
+}
+
+.container {
+    margin-top: 150px;
+    margin-left: 250px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 1000px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: #4e73df;
+    color: white;
+}
+
+/* Status Styles */
+.confirmed {
+    background: #d4edda;
+    color: #155724;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    padding: 6px 12px;
+    background: #e74a3b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+.disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+
+/* Back Button */
+.back-btn {
+    text-decoration: none;
+    padding: 10px 15px;
+    background: #4e73df;
+    color: white;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background: #2e59d9;
+}

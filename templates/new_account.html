@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/new_account.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png'%}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+</nav>
+ <div class="signup-container">
+        <h2>Create New Account</h2>
+
+        <form method="POST" action="{% url 'new_account' %}">
+            {% csrf_token %}
+            {% if messages %}
+            <ul class="messages" style="list-style-type:none; padding:0; margin-bottom:10px;">
+                {% for message in messages %}
+                <li style="color:red; text-align:center;">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <input type="text" name="fullname" placeholder="Full Name (will be username automatically)" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="text" name="phone" placeholder="Phone Number" required>
+
+            <input type="text" name="address" placeholder="Address" required>
+
+            <select name="user_type" required style="width:100%; padding:15px; margin-bottom:10px; border-radius:5px; border:none; background-color:#eaeaea;">
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+            </select>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+            <button type="submit">Create Account</button>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

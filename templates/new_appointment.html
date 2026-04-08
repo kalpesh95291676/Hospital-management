@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/new_appointment.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <span class="site-name">Shivaneri hospital</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <input class="search" type="text" placeholder=" Search Doctor Name ...">
+    <input class="searchbtn" type="button" value="search">
+    <button class="btn"><a href="{% url 'login' %}">login</a></button>
+
+</nav> 
+<div class="container">
+
+    <h1> Book New Appointment</h1>
+
+    <form method="POST" action="{% url 'new_appointment' %}">
+        {% csrf_token %}
+        {% if messages %}
+        <ul class="messages" style="color:red; list-style-type:none; padding:0; margin-bottom:15px; text-align:center;">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="form-group">
+            <label>Select Doctor</label>
+            <select name="doctor_id" required>
+                <option value="">-- Select Doctor --</option>
+                {% for doc in doctors %}
+                <option value="{{ doc.id }}">Dr. {{ doc.username }} - {{ doc.doctor_profile.specialty|default:"General" }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Appointment Date</label>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Appointment Time</label>
+            <input type="time" name="time" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reason</label>
+            <textarea name="reason" placeholder="Enter reason for appointment" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" style="width:100%; padding:10px; background-color:#28a745; color:white; border:none; border-radius:5px; font-size:16px;">Book Appointment</button>
+
+    </form>
+
+    <br>
+    <a href="{% url 'pdashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+
+</div>
+</body>
+</html>
